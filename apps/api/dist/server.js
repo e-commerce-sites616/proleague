@@ -1,3 +1,4 @@
+import { details } from './details.js';
 import { manage, reopen } from './manage.js';
 import 'dotenv/config';
 import Fastify from 'fastify';
@@ -430,6 +431,7 @@ finally {
     c.release();
 } });
 manage(app, pool, adminOnly);
+details(app, pool, adminOnly);
 app.get('/api/admin/audit', { preHandler: adminOnly }, async () => (await pool.query('select * from audit_log order by created_at desc limit 200')).rows);
 app.setErrorHandler((err, req, reply) => { req.log.error(err); reply.code(500).send({ error: 'Internal server error' }); });
 const port = Number(process.env.PORT ?? 3000);
