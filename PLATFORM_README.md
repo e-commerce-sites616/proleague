@@ -84,6 +84,17 @@ Open `/admin` on the tournament site and paste the API's `ADMIN_TOKEN` from the 
 
 News images are URL-based; binary upload storage is not configured in this deployment.
 
+## Broadcast design system
+
+The tournament site, `/admin` command center, and betting match centre use shared tokens from `packages/shared/theme.css`. The theme sets the FC Pro palette, condensed broadcast headings, Inter interface text, and monospace market figures. App styles layer page-specific layouts on top. Public league pages keep white editorial surfaces and a violet navigation band; admin and betting surfaces use the dark matchday palette with lime action highlights. Both web apps include narrow-screen layouts for 390px viewports.
+
+Build and shared odds test checks:
+
+```powershell
+npm run build
+npm run test:shared
+```
+
 ## Odds and settlement
 
 The shared odds engine uses each side's last five completed league matches, weights recent games more heavily, and falls back to priors for short history. Match markets include 1X2, Draw No Bet, Double Chance, totals, BTTS, and clean-sheet outcomes. Player markets include goals, assists, G+A, and shots/cards when stat history exists. `inputs` carries last-five rows and expected-goals values. Manual prices are marked overridden and survive recalculation. Published changes append movement rows.
