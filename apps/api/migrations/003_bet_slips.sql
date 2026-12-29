@@ -1,0 +1,4 @@
+create table if not exists bet_slips(id uuid primary key default gen_random_uuid(),account_id uuid not null references accounts,status text not null default 'pending' check(status in('pending','won','lost','void')),stake bigint not null check(stake>0),combined_odds numeric(10,2) not null check(combined_odds>=1),potential_payout bigint not null,placed_at timestamptz not null default now(),settled_at timestamptz);
+create table if not exists bet_slip_legs(id bigserial primary key,slip_id uuid not null references bet_slips on delete cascade,fixture_id uuid not null references fixtures,market text not null,selection text not null,decimal_odds numeric(8,2) not null,status text not null default 'pending' check(status in('pending','won','lost','void')),settled_at timestamptz);
+create index if not exists bet_slips_account_idx on bet_slips(account_id,placed_at desc);
+create index if not exists bet_slip_legs_fixture_idx on bet_slip_legs(fixture_id,status);

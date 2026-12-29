@@ -1,0 +1,58 @@
+databases:
+  - name: fc-pro-league-db
+    databaseName: fc_pro_league
+    user: fc_pro_league_app
+    plan: free
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: fc-pro-league-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build:shared && npm run build:api
+    startCommand: npm run db:migrate && npm --workspace @league/api start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fc-pro-league-db
+          property: connectionString
+      - key: PGSSL
+        value: require
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://fc-pro-league-tournament.onrender.com,https://fc-pro-league-betting.onrender.com
+
+  - type: web
+    runtime: static
+    name: fc-pro-league-tournament
+    buildCommand: npm ci --include=dev && npm run build:shared && npm run build:tournament
+    staticPublishPath: apps/tournament-web/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE
+        value: https://fc-pro-league-api.onrender.com
+      - key: VITE_BETTING_URL
+        value: https://fc-pro-league-betting.onrender.com
+
+  - type: web
+    runtime: static
+    name: fc-pro-league-betting
+    buildCommand: npm ci --include=dev && npm run build:shared && npm run build:betting
+    staticPublishPath: apps/betting-web/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE
+        value: https://fc-pro-league-api.onrender.com
+      - key: VITE_TOURNAMENT_URL
+        value: https://fc-pro-league-tournament.onrender.com

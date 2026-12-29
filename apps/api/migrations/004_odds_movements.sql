@@ -1,0 +1,2 @@
+create table if not exists odds_movements(id bigserial primary key,fixture_id uuid not null references fixtures on delete cascade,market text not null,selection text not null,previous_odds numeric(8,2) not null,current_odds numeric(8,2) not null,created_at timestamptz not null default now());
+create index if not exists odds_movements_latest_idx on odds_movements(fixture_id,market,selection,created_at desc);

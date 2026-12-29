@@ -1,0 +1,17 @@
+{
+  "name": "reapers-league-platform",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build:shared": "npm --workspace @league/shared run build",
+    "build:api": "npm --workspace @league/api run build",
+    "build:tournament": "npm --workspace @league/tournament-web run build",
+    "build:betting": "npm --workspace @league/betting-web run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:tournament && npm run build:betting",
+    "test:shared": "npm --workspace @league/shared test",
+    "db:migrate": "npm --workspace @league/api run db:migrate",
+    "db:seed": "npm --workspace @league/api run db:seed",
+    "import:legacy": "tsx scripts/import-legacy-reapers.ts"
+  },
+  "engines": { "node": ">=20" }
+}

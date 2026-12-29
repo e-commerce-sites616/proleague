@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#0f5132">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reapers Bet</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:ital,wght@0,800;1,800&display=swap" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<header><h1>Reapers Bet</h1><span id="bal" class="num"></span></header>
+<main>
+  <form id="auth" data-mode="in" hidden novalidate>
+    <div class="intro"><h2>Reapers Bet</h2><p>Call the results of our knockout tournament and climb the leaderboard.</p></div>
+    <div class="card">
+      <div class="seg"><button type="button" data-mode="in" class="on">Sign in</button><button type="button" data-mode="up">Create account</button></div>
+      <label for="user">Username</label><input id="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20">
+      <label for="pass">Password</label><div class="peek"><input id="pass" type="password" autocomplete="current-password"><button type="button" data-peek aria-pressed="false">Show</button></div>
+      <div class="signup"><label for="pass2">Repeat password</label><input id="pass2" type="password" autocomplete="new-password">
+        <small>3 to 20 letters, numbers or _ for your username. At least 6 characters for your password. An admin approves new accounts before they can bet.</small></div>
+      <p id="err" role="alert"></p>
+      <button class="go wide" id="enter">Sign in</button>
+      <p class="fine">Play coins only. No real money, purchases or cash-out.</p>
+    </div>
+  </form>
+  <div id="list"></div>
+</main>
+<div id="slip" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<nav id="nav" hidden><button data-tab="matches" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.5 4.500h-5L8 11z"/></svg>Matches</button><button data-tab="bets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"/></svg>My bets</button><button data-tab="table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h5v6h5M3 16h5v-6M13 10h8M3 20h5"/></svg>Bracket</button><button data-tab="leaders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7h5v7M9 20V5h6v15M15 20v-10h5v10"/></svg>Leaders</button><button data-tab="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>Profile</button><button data-tab="admin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>Admin</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+<script src="stats.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="matches.js"></script>
+<script src="views.js"></script>
+<script src="slip.js"></script>
+<script src="share.js"></script>
+<script src="bracket.js"></script>
+<script src="rewards.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
