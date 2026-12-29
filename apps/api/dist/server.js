@@ -1,3 +1,4 @@
+import { manage, reopen } from './manage.js';
 import 'dotenv/config';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
@@ -6,7 +7,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { pool } from './db.js';
 import { TeamSchema, PlayerSchema, MatchdaySchema, FixtureSchema, ResultSchema, BulkSchema, BulkResultSchema, AccountSchema, NewsSchema, FullSnapshotSchema, calculateMatchOdds, calculatePlayerProps } from '@league/shared';
 const app = Fastify({ logger: true });
-await app.register(cors, { origin: (process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://localhost:5174').split(',').map(x => x.trim()), credentials: true });
+await app.register(cors, { methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE'], origin: (process.env.CORS_ORIGINS ?? 'http://localhost:5173,http://localhost:5174').split(',').map(x => x.trim()), credentials: true });
 await app.register(rateLimit, { max: 120, timeWindow: '1 minute' });
 const adminOnly = async (req, reply) => { const token = process.env.ADMIN_TOKEN; if (!token)
     return reply.code(503).send({ error: 'ADMIN_TOKEN is not configured' }); if (req.headers.authorization !== `Bearer ${token}`)
@@ -92,6 +93,8 @@ app.post('/api/admin/fixtures/:id/result', { preHandler: adminOnly }, async (req
         return reply.code(404).send({ error: 'Fixture not found' });
     }
     await c.query("update fixtures set home_goals=$2,away_goals=$3,status='completed',completed_at=now() where id=$1", [fixture.id, x.homeGoals, x.awayGoals]);
+    await reopen(c, fixture.id);
+    await c.query('delete from player_match_stats where fixture_id=$1', [fixture.id]);
     for (const s of x.playerStats)
         await c.query(`insert into player_match_stats(fixture_id,player_id,minutes,goals,assists,shots,yellow_cards,red_cards,clean_sheet) values($1,$2,$3,$4,$5,$6,$7,$8,$9) on conflict(fixture_id,player_id) do update set minutes=excluded.minutes,goals=excluded.goals,assists=excluded.assists,shots=excluded.shots,yellow_cards=excluded.yellow_cards,red_cards=excluded.red_cards,clean_sheet=excluded.clean_sheet`, [fixture.id, s.playerId, s.minutes, s.goals, s.assists, s.shots ?? null, s.yellowCards, s.redCards, s.cleanSheet]);
     const pending = await c.query('select * from bets where fixture_id=$1 and status=\'pending\' for update', [fixture.id]);
@@ -426,6 +429,7 @@ catch (e) {
 finally {
     c.release();
 } });
+manage(app, pool, adminOnly);
 app.get('/api/admin/audit', { preHandler: adminOnly }, async () => (await pool.query('select * from audit_log order by created_at desc limit 200')).rows);
 app.setErrorHandler((err, req, reply) => { req.log.error(err); reply.code(500).send({ error: 'Internal server error' }); });
 const port = Number(process.env.PORT ?? 3000);
