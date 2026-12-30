@@ -5,3 +5,8 @@
 
 .admin-actions{display:flex;align-items:center;gap:12px}.admin-shortcut{color:#c6cedc;text-decoration:none;font-size:9px;font-weight:800;letter-spacing:.08em}.admin-next{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 24px;padding:18px;background:linear-gradient(110deg,#171f30,#151b29);border:1px solid var(--line);border-radius:8px}.admin-next>div{flex:1;min-width:190px}.admin-next h2{margin:5px 0;font:700 24px var(--condensed)}.admin-next p{margin:0;color:#9ca6b8;font-size:10px}
 @media(max-width:560px){.admin-actions{gap:6px}.admin-shortcut{display:none}.admin-actions .secondary,.admin-actions .quiet-button{padding:8px;font-size:8px}.admin-next{align-items:stretch}.admin-next>div{flex-basis:100%}}
+
+.table-shell{background:#0d1426;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px #08162e33}
+.table-shell .standings{width:100%;border-collapse:collapse;color:#eef3fa}.table-shell .standings :is(th,td){padding:13px 10px;border-bottom:1px solid #ffffff14;background:#0d1426;color:#eef3fa;text-align:center;font-variant-numeric:tabular-nums}
+.table-shell .standings th{font-size:12px;color:#c9d4e3}.table-shell .standings .club-col{text-align:left;position:sticky;left:0;z-index:1}.table-shell .standings tbody tr:hover td{background:#17213b}
+.table-shell .standings tbody tr:first-child td{background:#2a2a2b}.table-shell .standings .club-button{color:inherit}.table-shell .standings .pts{display:inline-block;min-width:34px;padding:4px 8px;border-radius:8px;background:#f0c46a;color:#08162e}

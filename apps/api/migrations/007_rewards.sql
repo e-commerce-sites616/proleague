@@ -1,0 +1,2 @@
+create table if not exists reward_claims(account_id uuid not null references accounts on delete cascade,kind text not null,day date not null,amount integer not null,streak integer not null default 0,primary key(account_id,kind,day));
+create table if not exists promo_codes(code text primary key check(code=upper(code)),amount integer not null check(amount>0),max_uses integer not null default 1,uses integer not null default 0);

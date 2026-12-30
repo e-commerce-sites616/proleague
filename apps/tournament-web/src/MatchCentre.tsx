@@ -6,7 +6,7 @@ const sample={stats:{possession:[55,45],shots:[12,8],shotsOnTarget:[6,3],passes:
 const blank={manager:'',stadium:'',style:'',recentForm:'',color:'#c4202e',formation:'4-3-3',squad:[]};
 const words=(k:string)=>k.replace(/([A-Z])/g,' $1').toLowerCase();
 const paint=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(\.\d+)?/g,(m,str,colon)=>`<span class="${str?colon?'jk':'js':'jn'}">${m}</span>`);
-function Side({t,color,away,motm}:{t:R,color:string,away?:boolean,motm?:string}){
+export function Side({t,color,away,motm}:{t:R,color:string,away?:boolean,motm?:string}){
  const lines=[1,...String(t.formation??'4-4-2').split('-').map(Number)];let n=0;
  return <>{lines.flatMap((count,i)=>Array.from({length:count},(_,j)=>{const k=n++,name=t.players?.[k]??'',depth=5+i*40/(lines.length-1),x=(j+1)*100/(count+1);
   return <span key={`${away}${k}`} className={name&&name===motm?'dot star':'dot'} style={{left:`${away?100-x:x}%`,top:`${away?depth:100-depth}%`}}><i style={{background:color}}>{k+1}</i>{name}</span>}))}</>;}

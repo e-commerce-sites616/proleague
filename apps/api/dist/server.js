@@ -1,4 +1,7 @@
 import { details } from './details.js';
+import { rewards } from './rewards.js';
+import { champion } from './champion.js';
+import { economy } from './economy.js';
 import { manage, reopen } from './manage.js';
 import 'dotenv/config';
 import Fastify from 'fastify';
@@ -287,7 +290,8 @@ app.get('/api/account/bets', { preHandler: accountAuth }, async (req) => (await 
 app.get('/api/account/slips', { preHandler: accountAuth }, async (req) => (await pool.query(`select s.*,coalesce(json_agg(json_build_object('id',l.id,'fixture_id',l.fixture_id,'market',l.market,'selection',l.selection,'decimal_odds',l.decimal_odds,'status',l.status,'home_team',h.name,'away_team',a.name,'kickoff_at',f.kickoff_at,'matchday_number',md.number) order by l.id) filter(where l.id is not null),'[]') legs from bet_slips s left join bet_slip_legs l on l.slip_id=s.id left join fixtures f on f.id=l.fixture_id left join teams h on h.id=f.home_team_id left join teams a on a.id=f.away_team_id left join matchdays md on md.id=f.matchday_id where s.account_id=$1 group by s.id order by s.placed_at desc`, [req.account.id])).rows);
 app.post('/api/account/slips', { preHandler: accountAuth }, async (req, reply) => { const { selections, stake } = req.body ?? {}, amount = Number(stake); if (!Array.isArray(selections) || selections.length < 1 || selections.length > 10 || !Number.isSafeInteger(amount) || amount < 10)
     return reply.code(400).send({ error: 'Select 1–10 markets and enter an integer stake of at least 10' }); const unique = new Set(selections.map((x) => `${x.fixtureId}|${x.market}|${x.selection}`)); if (unique.size !== selections.length)
-    return reply.code(400).send({ error: 'The slip contains duplicate selections' }); const c = await pool.connect(); try {
+    return reply.code(400).send({ error: 'The slip contains duplicate selections' }); if (selections.length > 5 || new Set(selections.map((x) => x?.fixtureId)).size !== selections.length)
+    return reply.code(400).send({ error: 'An accumulator takes up to 5 picks, one per match' }); const c = await pool.connect(); try {
     await c.query('begin');
     const acc = (await c.query('select play_balance,is_suspended from accounts where id=$1 for update', [req.account.id])).rows[0];
     if (!acc || acc.is_suspended || Number(acc.play_balance) < amount) {
@@ -401,12 +405,12 @@ app.delete('/api/admin/news/:id', { preHandler: adminOnly }, async (req, reply) 
 const exportTables = { teams: 'teams', players: 'players', matchdays: 'matchdays', fixtures: 'fixtures', results: 'fixtures', player_stats: 'player_match_stats', news: 'news_posts', accounts: 'accounts', bets: 'bets', slips: 'bet_slips', odds: 'computed_odds' };
 app.get('/api/admin/export/:entity', { preHandler: adminOnly }, async (req, reply) => { const table = exportTables[req.params.entity]; if (!table)
     return reply.code(404).send({ error: 'Unsupported export entity' }); const r = await pool.query(`select * from ${table} order by 1`); await audit('admin', 'export', req.params.entity, null, { count: r.rowCount }); return { entity: req.params.entity, exportedAt: new Date().toISOString(), items: r.rows }; });
-app.post('/api/admin/snapshots', { preHandler: adminOnly }, async (req) => { const names = ['teams', 'players', 'matchdays', 'fixtures', 'player_match_stats', 'computed_odds', 'odds_config', 'accounts', 'bets', 'bet_slips', 'bet_slip_legs', 'balance_ledger', 'odds_movements', 'news_posts']; const snapshot = { version: 1, createdAt: new Date().toISOString() }; for (const name of names)
+app.post('/api/admin/snapshots', { preHandler: adminOnly }, async (req) => { const names = ['teams', 'players', 'matchdays', 'fixtures', 'player_match_stats', 'computed_odds', 'odds_config', 'accounts', 'bets', 'bet_slips', 'bet_slip_legs', 'balance_ledger', 'odds_movements', 'news_posts', 'details', 'reward_claims', 'promo_codes', 'champion_market', 'champion_bets']; const snapshot = { version: 1, createdAt: new Date().toISOString() }; for (const name of names)
     snapshot[name] = (await pool.query(`select * from ${name} order by 1`)).rows; const r = await pool.query("insert into snapshots(entity,entity_id,payload) values('full',null,$1) returning id,created_at", [JSON.stringify(snapshot)]); await audit('admin', 'snapshot', 'full', String(r.rows[0].id), { tables: names.length }); return { id: r.rows[0].id, createdAt: r.rows[0].created_at, counts: Object.fromEntries(names.map(n => [n, snapshot[n].length])) }; });
 app.get('/api/admin/snapshots/:id', { preHandler: adminOnly }, async (req, reply) => { const r = await pool.query('select id,entity,payload,created_at from snapshots where id=$1', [req.params.id]); if (!r.rowCount)
     return reply.code(404).send({ error: 'Snapshot not found' }); return r.rows[0]; });
 app.post('/api/admin/snapshots/:id/restore', { preHandler: adminOnly }, async (req, reply) => { const snap = (await pool.query('select payload from snapshots where id=$1', [req.params.id])).rows[0]; if (!snap)
-    return reply.code(404).send({ error: 'Snapshot not found' }); const orders = [['teams', ['id']], ['players', ['id']], ['matchdays', ['id']], ['fixtures', ['id']], ['player_match_stats', ['fixture_id', 'player_id']], ['computed_odds', ['fixture_id', 'market', 'selection']], ['odds_config', ['id']], ['accounts', ['id']], ['bets', ['id']], ['bet_slips', ['id']], ['bet_slip_legs', ['id']], ['balance_ledger', ['id']], ['odds_movements', ['id']], ['news_posts', ['id']]]; const plan = orders.flatMap(([table, keys]) => (snap.payload[table] ?? []).map((row) => ({ table, keys, row }))); if (req.query?.dryRun !== 'false')
+    return reply.code(404).send({ error: 'Snapshot not found' }); const orders = [['teams', ['id']], ['players', ['id']], ['matchdays', ['id']], ['fixtures', ['id']], ['player_match_stats', ['fixture_id', 'player_id']], ['computed_odds', ['fixture_id', 'market', 'selection']], ['odds_config', ['id']], ['accounts', ['id']], ['bets', ['id']], ['bet_slips', ['id']], ['bet_slip_legs', ['id']], ['balance_ledger', ['id']], ['odds_movements', ['id']], ['news_posts', ['id']], ['details', ['key']], ['reward_claims', ['account_id', 'kind', 'day']], ['promo_codes', ['code']], ['champion_market', ['team_id']], ['champion_bets', ['id']]]; const plan = orders.flatMap(([table, keys]) => (snap.payload[table] ?? []).map((row) => ({ table, keys, row }))); if (req.query?.dryRun !== 'false')
     return { dryRun: true, snapshotId: req.params.id, rows: plan.length, entities: plan.reduce((a, p) => (a[p.table] = (a[p.table] ?? 0) + 1, a), {}), note: 'No data changed. Send ?dryRun=false to upsert snapshot rows.' }; const c = await pool.connect(); try {
     await c.query('begin');
     for (const { table, keys, row } of plan) {
@@ -432,6 +436,9 @@ finally {
 } });
 manage(app, pool, adminOnly);
 details(app, pool, adminOnly);
+rewards(app, pool, accountAuth);
+champion(app, pool, accountAuth);
+economy(app, pool, adminOnly);
 app.get('/api/admin/audit', { preHandler: adminOnly }, async () => (await pool.query('select * from audit_log order by created_at desc limit 200')).rows);
 app.setErrorHandler((err, req, reply) => { req.log.error(err); reply.code(500).send({ error: 'Internal server error' }); });
 const port = Number(process.env.PORT ?? 3000);

@@ -1,0 +1,8 @@
+.club{width:min(720px,100%);max-height:92vh;overflow:auto;background:#0d1426;color:#eef3fa;border-radius:20px;padding-bottom:20px}.club *{color:inherit}
+.club header{position:relative;padding:28px 22px;text-align:center;display:grid;justify-items:center;gap:8px;background:linear-gradient(160deg,var(--club),#0d1426)}.club h2{font-size:2.2rem;margin:0;font-style:italic}.club header button{position:absolute;top:10px;right:10px;background:#0006;border:0;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+.club>:not(header,.tiles,.field){margin-left:20px;margin-right:20px}
+.club-form{display:flex;gap:6px}.club i{font-style:normal;font-weight:800;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#64748b}.club i.W{background:#15803d}.club i.L{background:#b91c1c}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:8px;padding:14px 20px}.tiles div{background:#ffffff10;border-radius:12px;padding:12px;text-align:center;display:grid}.tiles b{font-size:1.6rem}.tiles span,.club dt,.cards span,.cards small{font-size:12px;opacity:.7}
+.club dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff18}.club dd{margin:0;text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.cards article{display:flex;gap:12px;background:#ffffff10;border-left:4px solid var(--club);border-radius:10px;padding:10px}.cards article>b{font-size:1.5rem;min-width:30px}.cards article div{display:grid}
+.res{display:flex;gap:10px;align-items:center}.res span{flex:1}

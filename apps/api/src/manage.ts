@@ -2,11 +2,11 @@
 const pay=async(c:any,account:string,amount:number,reason:string,fixture:string|null,bet:string|null=null)=>{if(!amount)return;await c.query('update accounts set play_balance=play_balance+$2 where id=$1',[account,amount]);await c.query('insert into balance_ledger(account_id,amount,reason,fixture_id,bet_id) values($1,$2,$3,$4,$5)',[account,amount,reason,fixture,bet]);};
 /** Take back everything already paid for this fixture so it can be graded again. Runs inside the caller's transaction. */
 export async function reopen(c:any,fixtureId:string){
- const bets=(await c.query("select * from bets where fixture_id=$1 and status<>'pending' for update",[fixtureId])).rows;
+ const bets=(await c.query("select * from bets where fixture_id=$1 and status not in('pending','cancelled') for update",[fixtureId])).rows;
  for(const b of bets){const paid=Number((await c.query("select coalesce(sum(amount),0) n from balance_ledger where bet_id=$1 and reason in('bet_payout','void_refund','resettle_reversal')",[b.id])).rows[0].n);await pay(c,b.account_id,-paid,'resettle_reversal',fixtureId,b.id);await c.query("update bets set status='pending',settled_at=null where id=$1",[b.id]);}
  const slips=(await c.query('select * from bet_slips where id in(select slip_id from bet_slip_legs where fixture_id=$1) for update',[fixtureId])).rows;
  for(const s of slips)if(s.status==='won'||s.status==='void'){await pay(c,s.account_id,-Number(s.potential_payout),'resettle_reversal',fixtureId);}
- await c.query("update bet_slips set status='pending',settled_at=null where id in(select slip_id from bet_slip_legs where fixture_id=$1)",[fixtureId]);
+ await c.query("update bet_slips set status='pending',settled_at=null where status<>'cancelled' and id in(select slip_id from bet_slip_legs where fixture_id=$1)",[fixtureId]);
  await c.query("update bet_slip_legs set status='pending',settled_at=null where fixture_id=$1 and status<>'pending'",[fixtureId]);
 }
 async function cancel(c:any,id:string){

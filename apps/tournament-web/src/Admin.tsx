@@ -1,8 +1,9 @@
 import{useEffect,useState}from'react';
 import Extras from'./Extras';
+import Economy from'./Economy';
 type R=Record<string,any>;
 const slug=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const TABS=[['home','Home'],['scores','Enter scores'],['teams','Teams'],['players','Players'],['schedule','Schedule'],['news','News'],['tools','Backup & odds'],['edit','Edit & delete'],['odds','Edit odds'],['bets','Bets'],['activity','Activity'],['import','Import & restore']];
+const TABS=[['home','Home'],['scores','Enter scores'],['teams','Teams'],['players','Players'],['schedule','Schedule'],['news','News'],['tools','Backup & odds'],['edit','Edit & delete'],['odds','Edit odds'],['bets','Bets'],['activity','Activity'],['import','Import & restore'],['economy','Rewards, champion & players']];
 export default function Admin({api}:{api:string}){
  const[token,setToken]=useState(localStorage.getItem('league-admin-token')??''),[ok,setOk]=useState(false),[tab,setTab]=useState('home'),[d,setD]=useState<R>({teams:[],players:[],fixtures:[],days:[],news:[]}),[msg,setMsg]=useState<[boolean,string]|null>(null),[busy,setBusy]=useState(false);
  const[f,setF]=useState<R>({}),[stats,setStats]=useState<R>({});
@@ -28,6 +29,7 @@ export default function Admin({api}:{api:string}){
  if(!ok)return <div className="x-login"><img src="/logo.jpg" alt="Pro League Club"/><h1>League admin</h1><form onSubmit={e=>{e.preventDefault();void login();}}><label>Admin password (your ADMIN_TOKEN)<input type="password" value={token} onChange={e=>setToken(e.target.value)}/></label><button className="x-go" disabled={busy}>Sign in</button></form>{msg&&!msg[0]&&<p className="x-msg bad">{msg[1]}</p>}<a href="/">Back to the site</a></div>;
  return <div className="x-admin"><aside><img src="/logo.jpg" alt=""/>{TABS.map(([k,l])=><button key={k} className={tab===k?'on':''} onClick={()=>go(k)}>{l}</button>)}<a href="/">View site</a></aside><main><h1>{TABS.find(t=>t[0]===tab)![1]}</h1>
  {msg&&<p role="status" className={`x-msg ${msg[0]?'':'bad'}`}>{msg[1]}</p>}
+ {tab==='economy'&&<Economy call={call}/>}
  {tab==='home'&&<><p>Set up in this order. Finished steps are ticked.</p>{[['teams','Add your teams',d.teams.length>1],['players','Add players to each team',d.players.length>0],['schedule','Create the fixtures',d.fixtures.length>0],['scores',`Enter results (${due.length} waiting)`,d.fixtures.length>0&&!due.length]].map(([k,l,done]:any)=><button key={k} className="x-row" onClick={()=>go(k)}><i>{done?'✓':'○'}</i>{l}</button>)}</>}
  {tab==='scores'&&(!match?<>{d.fixtures.length===0&&<p>No fixtures yet. Create them under Schedule.</p>}{[...due,...d.fixtures.filter((x:R)=>x.status==='completed')].map((x:R)=><button key={x.id} className="x-row" onClick={()=>{setF({match:x.id,h:x.home_goals??0,a:x.away_goals??0});setStats({});setMsg(null);if(x.status==='completed')void run('Saved result loaded',async()=>{const s=await call(`/api/admin/fixtures/${x.id}/stats`);setStats(Object.fromEntries(s.map((r:any)=>[r.player_id,{goals:r.goals,assists:r.assists,yellowCards:r.yellow_cards,redCards:r.red_cards}])));});}}><span>{x.home_team} v {x.away_team}</span><small>{x.status==='completed'?`${x.home_goals}–${x.away_goals}, edit`:`Matchday ${x.matchday_number}`}</small></button>)}</>:<section>
   <button onClick={()=>go('scores')}>All matches</button>{match.status==='completed'&&<p className="x-msg bad">Saving again takes back the old winnings and pays out on the new result. Anyone who already spent them will show a negative balance until they earn it back.</p>}
