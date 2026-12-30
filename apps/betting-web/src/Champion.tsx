@@ -6,9 +6,5 @@ export default function Champion({get,token,onChange}:{get:Get,token:string,onCh
  useEffect(()=>{void load();},[token]);
  const place=async()=>{setBusy(true);try{await get('/api/account/champion',token,{method:'POST',body:JSON.stringify({teamId:pick,stake})});setMsg('Champion bet placed');setPick('');await load();onChange();}catch(e:any){setMsg(e.message);}finally{setBusy(false);}};
  if(!market.length&&!mine.length)return null;
- return <details className="rewards"><summary>Tournament champion</summary>
-  {market.map(m=><button key={m.team_id} aria-pressed={pick===m.team_id} onClick={()=>setPick(m.team_id)}>{m.name} {Number(m.odds).toFixed(2)}</button>)}
-  {pick&&<div><input aria-label="Stake" type="number" min={10} value={stake} onChange={e=>setStake(Number(e.target.value))}/><button disabled={busy} onClick={()=>void place()}>Place champion bet</button></div>}
-  {mine.map(b=><p key={b.id}>{b.name}: {b.stake} coins at {Number(b.odds).toFixed(2)} ({b.status})</p>)}
-  {msg&&<p role="status">{msg}</p>}</details>;
+ return <details className="rewards champion-card"><summary><span>Tournament champion</span><small>{market.length} teams</small></summary><div className="champion-options">{market.map(m=><button type="button" key={m.team_id} disabled={m.eliminated} aria-pressed={pick===m.team_id} onClick={()=>setPick(m.team_id)}><span className="champion-team">{m.crest_url?<img src={m.crest_url} alt="" onError={e=>{e.currentTarget.style.display='none'}}/>:<i>{String(m.name).slice(0,2).toUpperCase()}</i>}<b title={m.name}>{m.name}</b></span><strong>{m.eliminated?'ELIMINATED':Number(m.odds).toFixed(2)}</strong></button>)}</div>{pick&&<div className="champion-stake"><label>Stake<input aria-label="Stake" type="number" min={10} value={stake} onChange={e=>setStake(Math.max(10,Number(e.target.value)||10))}/></label><button disabled={busy} onClick={()=>void place()}>{busy?'Placing…':'Place champion bet'}</button></div>}{mine.map(b=><p className="champion-history" key={b.id}>{b.name}: {b.stake} coins at {Number(b.odds).toFixed(2)} ({b.status})</p>)}{msg&&<p role="status">{msg}</p>}</details>;
 }
