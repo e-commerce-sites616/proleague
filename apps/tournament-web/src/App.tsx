@@ -1,22 +1,14 @@
 import Admin from'./Admin';
-<<<<<<< HEAD
-import MatchCentre from'./MatchCentre';import ClubProfile from'./ClubProfile';
-=======
 import Clubs from'./Clubs';import MatchCentre from'./MatchCentre';import ClubProfile from'./ClubProfile';
->>>>>>> 796fcd7 (Add booking and rewards features)
 import'./theme.css';
 import{useCallback,useEffect,useMemo,useState}from'react';
 const API=import.meta.env.VITE_API_BASE??'http://localhost:3000';const BET=import.meta.env.VITE_BETTING_URL??'http://localhost:5174';
 type Page='table'|'matches'|'stats'|'news'|'teams';type AnyRow=Record<string,any>;
 async function get(path:string){const r=await fetch(`${API}${path}`);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error??`Request failed (${r.status})`);return r.json();}
 function Crest({team,size=38}:{team:AnyRow,size?:number}){return team?.crest_url?<img className="crest" style={{width:size,height:size}} src={team.crest_url} alt=""/>:<span className="crest-fallback" style={{width:size,height:size,background:team?.primary_color??'#3710ed',color:team?.secondary_color??'#fff'}}>{String(team?.short_name??team?.name??'FC').slice(0,2).toUpperCase()}</span>}
-<<<<<<< HEAD
-function App(){const[match,setMatch]=useState<any>(null);const[page,setPage]=useState<Page>('table'),[standings,setStandings]=useState<AnyRow[]>([]),[teams,setTeams]=useState<AnyRow[]>([]),[players,setPlayers]=useState<AnyRow[]>([]),[fixtures,setFixtures]=useState<AnyRow[]>([]),[days,setDays]=useState<AnyRow[]>([]),[news,setNews]=useState<AnyRow[]>([]),[stats,setStats]=useState<AnyRow>({}),[busy,setBusy]=useState(true),[error,setError]=useState(''),[view,setView]=useState('overall'),[matchday,setMatchday]=useState('all'),[category,setCategory]=useState('goals'),[modal,setModal]=useState<AnyRow|null>(null),[article,setArticle]=useState<AnyRow|null>(null),[now,setNow]=useState(Date.now());
-=======
 const hashPage=():Page=>(['table','matches','stats','news','teams'] as Page[]).find(p=>`#${p}`===location.hash)??'table';
 function App(){const[match,setMatch]=useState<any>(null);const[page,setPage]=useState<Page>(hashPage),[standings,setStandings]=useState<AnyRow[]>([]),[teams,setTeams]=useState<AnyRow[]>([]),[players,setPlayers]=useState<AnyRow[]>([]),[fixtures,setFixtures]=useState<AnyRow[]>([]),[days,setDays]=useState<AnyRow[]>([]),[news,setNews]=useState<AnyRow[]>([]),[stats,setStats]=useState<AnyRow>({}),[busy,setBusy]=useState(true),[error,setError]=useState(''),[view,setView]=useState('overall'),[matchday,setMatchday]=useState('all'),[category,setCategory]=useState('goals'),[modal,setModal]=useState<AnyRow|null>(null),[article,setArticle]=useState<AnyRow|null>(null),[now,setNow]=useState(Date.now());
  useEffect(()=>{const sync=()=>setPage(hashPage());addEventListener('hashchange',sync);return()=>removeEventListener('hashchange',sync);},[]);useEffect(()=>{history.replaceState(null,'',`#${page}`);},[page]);
->>>>>>> 796fcd7 (Add booking and rewards features)
  const load=useCallback(async()=>{setBusy(true);setError('');try{const [s,t,p,f,d,n,st]=await Promise.all([get(`/api/standings?view=${['form','home','away'].includes(view)?view:'overall'}`),get('/api/teams'),get('/api/players'),get('/api/fixtures'),get('/api/matchdays'),get('/api/news'),get('/api/stats')]);setStandings(s);setTeams(t);setPlayers(p);setFixtures(f);setDays(d);setNews(n);setStats(st);}catch(e:any){setError(e.message);}finally{setBusy(false);}},[view]);useEffect(()=>{void load();},[load]);useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),30000);return()=>clearInterval(t);},[]);
  const teamBy=useMemo(()=>Object.fromEntries(teams.map(t=>[t.id,t])),[teams]);const selectedFixtures=fixtures.filter(f=>matchday==='all'||String(f.matchday_number)===matchday);const form=(id:string)=>fixtures.filter(f=>f.status==='completed'&&(f.home_team_id===id||f.away_team_id===id)).sort((a,b)=>new Date(a.kickoff_at).getTime()-new Date(b.kickoff_at).getTime()).slice(-5).map(f=>{const home=f.home_team_id===id,gf=home?f.home_goals:f.away_goals,ga=home?f.away_goals:f.home_goals;return{...f,result:gf>ga?'W':gf<ga?'L':'D',opponent:teamBy[home?f.away_team_id:f.home_team_id]?.name??'Opponent',score:`${gf}–${ga}`};});
  const openTeam=async(team:AnyRow)=>{try{setModal({...team,...await get(`/api/teams/${team.id}`)});}catch{setModal(team);}};
