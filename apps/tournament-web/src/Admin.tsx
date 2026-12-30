@@ -3,7 +3,7 @@ import Extras from'./Extras';
 import Economy from'./Economy';
 type R=Record<string,any>;
 const slug=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const TABS=[['home','Home'],['scores','Enter scores'],['teams','Teams'],['players','Players'],['schedule','Schedule'],['news','News'],['tools','Backup & odds'],['edit','Edit & delete'],['odds','Edit odds'],['bets','Bets'],['activity','Activity'],['import','Import & restore'],['economy','Rewards, champion & players']];
+const TABS=[['home','Home'],['scores','Games'],['teams','Teams'],['players','Players'],['schedule','Schedule'],['news','News'],['tools','Backup & odds'],['edit','Edit & delete'],['odds','Edit odds'],['bets','Bets'],['activity','Activity'],['import','Import & restore'],['economy','Rewards, champion & players']];
 export default function Admin({api}:{api:string}){
  const[token,setToken]=useState(localStorage.getItem('league-admin-token')??''),[ok,setOk]=useState(false),[tab,setTab]=useState('home'),[d,setD]=useState<R>({teams:[],players:[],fixtures:[],days:[],news:[]}),[msg,setMsg]=useState<[boolean,string]|null>(null),[busy,setBusy]=useState(false);
  const[f,setF]=useState<R>({}),[stats,setStats]=useState<R>({});
