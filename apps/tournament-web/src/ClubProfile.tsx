@@ -5,7 +5,7 @@ type R=Record<string,any>;
 export default function ClubProfile({api,team,row,rank,players,crest,onClose}:{api:string,team:R,row?:R,rank:number,players:R[],crest:ReactNode,onClose:()=>void}){
  const[d,setD]=useState<R>({});
  useEffect(()=>{setD({});let live=true;fetch(`${api}/api/details/team:${team.id}`).then(r=>r.ok?r.json():{}).then(x=>{if(live)setD(x);}).catch(()=>{});return()=>{live=false;};},[team.id]);
- const squad:R[]=team.squad??players.filter(p=>p.team_id===team.id),color=d.color??team.primary_color??'#1c4f9c';
+ const squad:R[]=team.squad??players.filter(p=>p.team_id===team.id),color=team.primary_color??d.color??'#1c4f9c';
  const results:R[]=(team.recent_results??[]).map((f:R)=>{const home=f.home_team_id===team.id,g=home?f.home_goals:f.away_goals,a=home?f.away_goals:f.home_goals;return{...f,r:g>a?'W':g<a?'L':'D',g,a,home,vs:home?f.away_team:f.home_team};});
  const lineup=d.players?.length?d.players:squad.slice(0,11).map(p=>p.name);
  const top=[...squad].sort((a,b)=>(b.goal_assists??0)-(a.goal_assists??0))[0];
