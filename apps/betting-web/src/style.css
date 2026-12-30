@@ -34,3 +34,21 @@
 
 h1,h2,h3,.score b,.tiles b,.stat-tiles b,.podium i{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:.01em}
 table,.price-btn b,.tiles,.stat-tiles{font-variant-numeric:tabular-nums}
+
+/* bold matchday theme */
+.bet-app{--line:#dde3d8;background:#eef1ea;color:#14211a}
+.bet-top{background:#0b4a2e;border-bottom:4px solid #f4c22b}.bbrand{font:italic 800 24px 'Barlow Condensed',sans-serif}.account-chip{background:#08361f;border-color:#08361f;color:#f4c22b}.account-chip small{color:#f4c22b;font-size:13px;font-weight:800}
+.league-nav{background:#08361f;border:0}.league-nav :is(a,button,span){color:#e8f1ea}.league-nav button{border-color:#f4c22b}
+.bet-heading{display:none}
+.next-hero{text-align:center;color:#fff;border-radius:20px;padding:22px 12px;margin-bottom:12px;background:radial-gradient(circle at 50% 50%,transparent 70px,#ffffff1c 71px 73px,transparent 74px),repeating-linear-gradient(90deg,#0b4a2e 0 48px,#0e5535 48px 96px)}.next-hero h2{font:800 clamp(30px,9vw,54px)/1 'Barlow Condensed',sans-serif;margin:8px 0;text-transform:uppercase}.next-hero h2 i{color:#f4c22b;font-size:.6em}.next-hero b{display:inline-block;background:#f4c22b;color:#14211a;border-radius:20px;padding:6px 16px}
+.show-tabs{display:flex;gap:4px;background:#dfe4da;border-radius:14px;padding:5px;margin-bottom:12px}.show-tabs button{flex:1;border:0;border-radius:10px;padding:12px;background:none;color:#56645b;font-weight:800;cursor:pointer}.show-tabs [aria-pressed=true]{background:#fff;color:#14211a;box-shadow:0 2px 6px #0002}
+.matchday-strip,.book-load input{background:#fff;color:#14211a}.matchday-strip button{color:#56645b;font-size:14px}.matchday-strip button.md-active,.book-load button{background:#0b4a2e;color:#fff}.md-label{color:#56645b}
+.market-tabs button{background:#fff;color:#56645b}.market-tabs button.on{background:#14211a;border-color:#14211a;color:#fff}
+.b-fixture{background:#fff;border:1px solid #dde3d8;border-radius:18px;box-shadow:0 4px 14px #14211a12}.b-fixture-top{color:#56645b;font-weight:700}.b-fixture-top>span i{color:#0b4a2e}
+.b-teams b{font:800 22px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#14211a}.b-vs{background:#14211a;color:#f4c22b;border-radius:12px;padding:8px 14px;font:800 24px 'Barlow Condensed',sans-serif}.b-vs small{color:#c5d0c9}
+.formline>span,.b-empty,.b-loading,.market-subtabs>span,.market-subtabs button{color:#56645b}.formline i{border-radius:5px;background:#7b877f;color:#fff!important}.formline i.w{background:#15703f}.formline i.l{background:#b3261e}.formline button,.info-btn{color:#0b4a2e}.market-subtabs button.on{color:#0b4a2e}
+.price-wrap{color:#56645b}.price-btn{background:#eef2ec;color:#56645b;border:0;border-radius:12px;min-height:62px;flex-direction:column;justify-content:center}.price-btn b{display:block;color:#14211a;font:800 26px 'Barlow Condensed',sans-serif}
+.price-wrap.picked,.price-wrap.picked .price-btn,.price-btn:hover{background:#f4c22b;color:#14211a}
+.tabbar{background:#fff;border-color:#dde3d8}.tabbar button{color:#56645b}.tabbar [aria-current]{background:#eef2ec;color:#0b4a2e}
+.slip-panel,.history-panel,.rewards,.signup-card,.stats-drawer,.drawer{color:#edf0f7}
+.page{color:#14211a}.stat-tiles div,.rank{background:#fff;color:#14211a}.stat-tiles b{color:#0b4a2e}.stat-tiles span{color:#56645b}.podium div{background:#0b4a2e;color:#fff}.podium .p0{background:#f4c22b;color:#14211a}
