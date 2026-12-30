@@ -17,3 +17,20 @@
 .rewards{margin:12px 0;padding:12px;background:#111827;border:1px solid #2b3650;border-radius:12px}.rewards summary{cursor:pointer;font-weight:800}.rewards button,.rewards input{margin:8px 8px 0 0;padding:9px 12px;border-radius:8px;border:1px solid #2b3650;background:#192235;color:#edf0f7}.rewards button:disabled{opacity:.5}
 .history-actions{display:flex;gap:8px;margin-top:8px}.history-actions button{padding:8px 12px;border-radius:8px;border:1px solid #2b3650;background:#192235;color:#edf0f7;cursor:pointer}
 .rewards [aria-pressed=true]{background:#d9ff4a;color:#090d16}
+<<<<<<< HEAD
+=======
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:28;display:flex;justify-content:space-around;background:#111827;border-top:1px solid #2b3650;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar button{position:relative;flex:1;max-width:110px;display:grid;justify-items:center;gap:3px;padding:8px 2px;border:0;border-radius:12px;background:none;color:#909bb0;font-size:11px;font-weight:700;cursor:pointer}.tabbar [aria-current]{background:#222d45;color:#d9ff4a}
+.tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.tabbar em{position:absolute;top:2px;right:22%;font-style:normal;background:#d9ff4a;color:#090d16;border-radius:9px;padding:0 5px;font-size:10px}
+.bet-app{padding-bottom:90px}.bet-app:not([data-view=matches]) .markets-main{display:none}.bet-layout{padding-bottom:0}.bet-layout .slip-panel{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.page,.page-wrap{max-width:720px;margin:0 auto;padding:16px}.page{text-align:center}.page-wrap .history-panel{position:static;width:100%;height:auto;max-height:none;box-shadow:none}.page-wrap .history-close{display:none}
+.page button,.key-in button,.key-in input{margin:4px;padding:11px 14px;border-radius:10px;border:1px solid #2b3650;background:#192235;color:#edf0f7}.key-in{text-align:center}
+.stat-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.stat-tiles div{display:grid;background:#131b29;border-radius:14px;padding:14px;text-align:center}.stat-tiles b{font-size:22px;color:#d9ff4a}.stat-tiles span{font-size:12px;color:#909bb0}
+.podium{display:flex;align-items:flex-end;gap:8px;margin:16px 0}.podium div{flex:1;min-width:0;display:grid;gap:4px;padding:14px 4px;border-radius:14px 14px 4px 4px;background:#192235;overflow-wrap:anywhere}.podium .p0{background:#f0c46a;color:#090d16;padding-block:32px}.podium i{font-size:26px;font-weight:800}
+.rank{display:flex;gap:12px;background:#131b29;border-radius:12px;padding:12px;text-align:left}.rank span{flex:1}.rank.me{outline:2px solid #d9ff4a}
+.avatar{width:76px;height:76px;margin:auto;border-radius:50%;display:grid;place-items:center;background:#d9ff4a;color:#090d16;font-size:26px;font-weight:800}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.days span{padding:8px 0;border-radius:8px;background:#192235;text-align:center;font-size:11px}.days span.got{background:#d9ff4a;color:#090d16}
+.book-load{display:flex;gap:8px;margin:12px 0}.book-load input{flex:1;min-width:0;padding:11px;border-radius:10px;border:1px solid #2b3650;background:#111827;color:#edf0f7;text-transform:uppercase}.book-load button{padding:0 16px;border-radius:10px;border:0;background:#d9ff4a;color:#090d16;font-weight:800}
+.history-actions{flex-wrap:wrap}.history-actions .cashout{background:#15803d;border-color:#15803d;font-weight:800}
+>>>>>>> 796fcd7 (Add booking and rewards features)

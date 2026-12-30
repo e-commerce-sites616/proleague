@@ -7,17 +7,31 @@ export function rewards(app, pool, auth) {
         const fail = async (error) => { await c.query('rollback'); return reply.code(409).send({ error }); };
         try {
             await c.query('begin');
+<<<<<<< HEAD
             const bet = (await c.query(`select * from ${table} where id=$1 and account_id=$2 and status='pending' for update`, [id, req.account.id])).rows[0];
+=======
+            const bet = (await c.query(`select *,placed_at>now()-interval '5 minutes' as free from ${table} where id=$1 and account_id=$2 and status='pending' for update`, [id, req.account.id])).rows[0];
+>>>>>>> 796fcd7 (Add booking and rewards features)
             if (!bet)
                 return await fail('No pending bet found');
             const locked = await c.query(`select 1 from fixtures where id in(${slip ? 'select fixture_id from bet_slip_legs where slip_id=$1' : 'select fixture_id from bets where id=$1'}) and (status<>'scheduled' or kickoff_at<=now())`, [id]);
             if (locked.rowCount)
                 return await fail('A match on this bet is locked');
+<<<<<<< HEAD
             await c.query(`update ${table} set status='cancelled',settled_at=now() where id=$1`, [id]);
             await c.query('update accounts set play_balance=play_balance+$2 where id=$1', [req.account.id, bet.stake]);
             await c.query("insert into balance_ledger(account_id,amount,reason,bet_id) values($1,$2,'cancel_refund',$3)", [req.account.id, bet.stake, slip ? null : id]);
             await c.query('commit');
             return { refunded: Number(bet.stake) };
+=======
+            const soon = (await c.query(`select min(kickoff_at)<=now()+interval '1 hour' as soon from fixtures where id in(${slip ? 'select fixture_id from bet_slip_legs where slip_id=$1' : 'select fixture_id from bets where id=$1'})`, [id])).rows[0].soon;
+            const refund = bet.free ? Number(bet.stake) : Math.floor(Number(bet.stake) * (soon ? 0.7 : 0.8));
+            await c.query(`update ${table} set status='cancelled',settled_at=now(),cashed_out=$2 where id=$1`, [id, bet.free ? null : refund]);
+            await c.query('update accounts set play_balance=play_balance+$2 where id=$1', [req.account.id, refund]);
+            await c.query("insert into balance_ledger(account_id,amount,reason,bet_id) values($1,$2,$3,$4)", [req.account.id, refund, bet.free ? 'cancel_refund' : 'cashout', slip ? null : id]);
+            await c.query('commit');
+            return { refunded: refund, free: bet.free };
+>>>>>>> 796fcd7 (Add booking and rewards features)
         }
         catch (e) {
             await c.query('rollback');

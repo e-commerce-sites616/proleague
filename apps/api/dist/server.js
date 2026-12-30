@@ -2,6 +2,10 @@ import { details } from './details.js';
 import { rewards } from './rewards.js';
 import { champion } from './champion.js';
 import { economy } from './economy.js';
+<<<<<<< HEAD
+=======
+import { booking } from './booking.js';
+>>>>>>> 796fcd7 (Add booking and rewards features)
 import { manage, reopen } from './manage.js';
 import 'dotenv/config';
 import Fastify from 'fastify';
@@ -439,6 +443,10 @@ details(app, pool, adminOnly);
 rewards(app, pool, accountAuth);
 champion(app, pool, accountAuth);
 economy(app, pool, adminOnly);
+<<<<<<< HEAD
+=======
+booking(app, pool, accountAuth);
+>>>>>>> 796fcd7 (Add booking and rewards features)
 app.get('/api/admin/audit', { preHandler: adminOnly }, async () => (await pool.query('select * from audit_log order by created_at desc limit 200')).rows);
 app.setErrorHandler((err, req, reply) => { req.log.error(err); reply.code(500).send({ error: 'Internal server error' }); });
 const port = Number(process.env.PORT ?? 3000);

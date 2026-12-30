@@ -10,3 +10,18 @@
 .table-shell .standings{width:100%;border-collapse:collapse;color:#eef3fa}.table-shell .standings :is(th,td){padding:13px 10px;border-bottom:1px solid #ffffff14;background:#0d1426;color:#eef3fa;text-align:center;font-variant-numeric:tabular-nums}
 .table-shell .standings th{font-size:12px;color:#c9d4e3}.table-shell .standings .club-col{text-align:left;position:sticky;left:0;z-index:1}.table-shell .standings tbody tr:hover td{background:#17213b}
 .table-shell .standings tbody tr:first-child td{background:#2a2a2b}.table-shell .standings .club-button{color:inherit}.table-shell .standings .pts{display:inline-block;min-width:34px;padding:4px 8px;border-radius:8px;background:#f0c46a;color:#08162e}
+<<<<<<< HEAD
+=======
+
+@media(max-width:700px){
+ .table-shell .standings{min-width:0;table-layout:auto}
+ .table-shell .standings :is(th,td){padding:10px 2px;font-size:12px}
+ .table-shell .standings .club-col{position:static;width:auto;min-width:0;padding-left:4px}
+ .standings .club-button{gap:6px;min-width:0;text-align:left}.standings .club-button b{font-size:12px;white-space:normal}.standings .crest-fallback,.standings .crest{width:24px!important;height:24px!important;font-size:9px;flex:none}
+ .standings :is(th,td):is(:nth-child(7),:nth-child(8),.form-col){display:none}
+ .standings.form :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(9)){display:none}
+ .standings.form :is(th,td).form-col{display:table-cell}.standings.form .form-pill{width:14px;height:14px;font-size:8px}
+ .standings .rank-zone{padding:3px 4px}
+ .hero-row{padding:20px}
+}
+>>>>>>> 796fcd7 (Add booking and rewards features)

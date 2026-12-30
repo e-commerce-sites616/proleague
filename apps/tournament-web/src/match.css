@@ -7,3 +7,8 @@
 .clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .code{position:relative;height:300px;background:#050914;border-radius:8px}.code pre,.code textarea{position:absolute;inset:0;margin:0;padding:12px;border:0;font:13px/1.5 monospace;white-space:pre;overflow:auto;box-sizing:border-box;width:100%;height:100%}.code textarea{background:transparent;color:transparent;caret-color:#fff;resize:none}.jk{color:#7cc4ff}.js{color:#9be38f}.jn{color:#f0c46a}
 @media(prefers-reduced-motion:reduce){.bar i{animation:none}}
+<<<<<<< HEAD
+=======
+.mc .code :is(pre,textarea){position:absolute;inset:0;width:100%;height:100%;margin:0;padding:12px;border:0;border-radius:8px;font:13px/1.5 monospace;letter-spacing:0;tab-size:2}.mc .code textarea{background:transparent;color:transparent}
+:is(.mc,.club) :focus-visible{outline:3px solid #f0c46a;outline-offset:2px}
+>>>>>>> 796fcd7 (Add booking and rewards features)
