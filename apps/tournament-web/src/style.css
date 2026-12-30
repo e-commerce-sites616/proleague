@@ -22,3 +22,6 @@
  .standings .rank-zone{padding:3px 4px}
  .hero-row{padding:20px}
 }
+
+h1,h2,h3,.score b,.tiles b,.stat-tiles b,.podium i{font-family:'Barlow Condensed',Impact,sans-serif;letter-spacing:.01em}
+table,.price-btn b,.tiles,.stat-tiles{font-variant-numeric:tabular-nums}

@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,600;0,800;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&display=swap');
 :root{--navy:#08162e;--blue:#1c4f9c;--ice:#eef3fa;--silver:#c9d4e3;--red:#c4202e;--gold:#f0c46a}
-body{background:var(--ice);color:var(--navy);font-family:'Exo 2',sans-serif}
+body{background:var(--ice);color:var(--navy);font-family:Barlow,sans-serif}
 .topbar,.app-shell>nav{background:var(--navy);color:#fff}.app-shell>nav button{color:var(--silver)}.app-shell>nav button.active,.app-shell>nav button.on{color:#fff;border-color:var(--red)}
 .brand img{width:52px;height:52px;border-radius:12px}
 .hero-row{background:radial-gradient(circle at 85% 0,var(--blue),var(--navy) 70%);color:#fff;border-radius:20px;padding:32px;border-bottom:4px solid var(--red)}.hero-row :is(h1,p,span,small,div){color:inherit}.hero-row h1{font-style:italic;font-weight:800}.hero-row .eyebrow{display:none}.hero-row select{color:var(--navy)}
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;background:#fff;border-left:6px solid var(--gold);border-radius:14px;padding:16px 20px;margin:16px 0;box-shadow:0 8px 24px #08162e1a}.next b{font-size:1.25rem}.next strong{color:var(--red);font-variant-numeric:tabular-nums}
 .team-card,.news-card{border-radius:18px;transition:transform .15s}.team-card:hover,.news-card:hover{transform:translateY(-3px)}
 .x-login{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;background:var(--navy);color:#fff;padding:20px}.x-login img{width:140px;border-radius:28px}.x-login a{color:var(--silver)}
-.x-admin{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.x-admin aside{background:var(--navy);padding:16px;display:flex;flex-direction:column;gap:6px}.x-admin aside img{width:90px;border-radius:18px;margin:0 auto 12px}.x-admin aside :is(button,a){background:none;border:0;color:var(--silver);text-align:left;padding:12px;border-radius:10px;font:600 1rem 'Exo 2'}.x-admin aside .on{background:var(--blue);color:#fff}
+.x-admin{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.x-admin aside{background:var(--navy);padding:16px;display:flex;flex-direction:column;gap:6px}.x-admin aside img{width:90px;border-radius:18px;margin:0 auto 12px}.x-admin aside :is(button,a){background:none;border:0;color:var(--silver);text-align:left;padding:12px;border-radius:10px;font:600 1rem Barlow}.x-admin aside .on{background:var(--blue);color:#fff}
 .x-admin main{padding:24px;max-width:860px;width:100%;box-sizing:border-box}
 .x-admin section{background:#fff;border-radius:16px;padding:20px;margin:0 0 16px}
 :is(.x-admin,.x-login) label{display:block;font-weight:600;margin-bottom:12px}:is(.x-admin,.x-login) :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-height:46px;box-sizing:border-box;margin-top:4px;padding:8px 12px;border:1px solid var(--silver);border-radius:10px;font:inherit;color:var(--navy);background:#fff}
-.x-admin main button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--silver);background:#fff;font:600 .95rem 'Exo 2';color:var(--navy);margin-right:6px}
+.x-admin main button{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--silver);background:#fff;font:600 .95rem Barlow;color:var(--navy);margin-right:6px}
 .x-admin main .x-go,.x-go{background:var(--red);color:#fff;border:0;padding:12px 22px;border-radius:10px;font-weight:800}.x-admin button:disabled{opacity:.45}
 .x-admin main .x-row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--silver);border-radius:12px;padding:14px;margin-bottom:8px;box-sizing:border-box}
 .x-msg{background:#dff3e6;padding:12px;border-radius:10px;color:#0c4a25}.x-msg.bad{background:#fde5e7;color:#8b1220}
@@ -29,4 +29,4 @@ img.crest{object-fit:contain}
 .motm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid var(--gold);background:#f0c46a22;border-radius:14px;padding:14px}.motm b{font-size:20px}.motm strong{background:var(--gold);color:var(--navy);border-radius:8px;padding:2px 10px}
 .stat p{display:flex;justify-content:space-between;margin:12px 0 4px;text-transform:capitalize}.stat>div{height:8px;border-radius:9px;background:var(--blue);overflow:hidden}.stat i{display:block;height:100%;background:var(--red);animation:grow .7s ease-out}@keyframes grow{from{width:0}}
 .mc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.pitch{height:420px;display:flex;flex-direction:column-reverse;justify-content:space-around;border:2px solid #fff6;border-radius:12px;background:repeating-linear-gradient(#17633a 0 42px,#1b7043 42px 84px)}.pitch>div{display:flex;justify-content:space-around}.pitch span{display:grid;justify-items:center;font-size:11px;max-width:72px;text-align:center}.pitch i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;font-style:normal;font-weight:800}
-.mc-open{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 12px "Exo 2";cursor:pointer}
+.mc-open{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:600 12px Barlow;cursor:pointer}

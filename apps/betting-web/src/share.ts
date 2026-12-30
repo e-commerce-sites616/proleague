@@ -1,6 +1,6 @@
 export async function shareImage(b:any,name:string){
  const c=Object.assign(document.createElement('canvas'),{width:1080,height:1080}),g=c.getContext('2d')!;
- const write=(t:string,y:number,size:number,color:string)=>{g.fillStyle=color;g.font=`800 ${size}px sans-serif`;g.fillText(t,540,y,960);};
+ const write=(t:string,y:number,size:number,color:string)=>{g.fillStyle=color;g.font=`800 ${size}px "Barlow Condensed", sans-serif`;g.fillText(t,540,y,960);};
  g.textAlign='center';g.fillStyle='#090d16';g.fillRect(0,0,1080,1080);
  const odds=Number(b.combined_odds??b.decimal_odds),pays=Number(b.potential_payout??Math.floor(Number(b.stake)*odds));
  write('REAPERS BET',140,90,'#d9ff4a');write(b.status==='won'?`WON ${pays.toLocaleString()} COINS`:b.status==='pending'?'MY BET':String(b.status).toUpperCase(),280,70,'#fff');
