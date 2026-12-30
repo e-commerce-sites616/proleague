@@ -52,3 +52,18 @@ table,.price-btn b,.tiles,.stat-tiles{font-variant-numeric:tabular-nums}
 .tabbar{background:#fff;border-color:#dde3d8}.tabbar button{color:#56645b}.tabbar [aria-current]{background:#eef2ec;color:#0b4a2e}
 .slip-panel,.history-panel,.rewards,.signup-card,.stats-drawer,.drawer{color:#edf0f7}
 .page{color:#14211a}.stat-tiles div,.rank{background:#fff;color:#14211a}.stat-tiles b{color:#0b4a2e}.stat-tiles span{color:#56645b}.podium div{background:#0b4a2e;color:#fff}.podium .p0{background:#f4c22b;color:#14211a}
+
+/* League identity, balanced picks, and small-screen match controls */
+.bbrand-logo{width:48px;height:48px;object-fit:contain;border-radius:8px;background:#fff;padding:2px;flex:none}
+.b-crest{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--club,#0b4a2e) 28%,#d8dfd8);background:#fff;color:var(--club,#0b4a2e);font-weight:800}
+.b-crest img{position:absolute;inset:0;width:100%;height:100%;padding:3px;object-fit:contain;border-radius:50%;background:#fff}
+.b-teams{grid-template-columns:minmax(0,1fr) clamp(70px,17%,112px) minmax(0,1fr);gap:clamp(5px,1.5vw,12px)}
+.b-teams>div{min-width:0}.b-teams>div b{min-width:0;overflow-wrap:anywhere;line-height:1.05}.b-teams>div:last-child b{text-align:right}
+.b-vs{white-space:nowrap;padding-inline:clamp(7px,1.4vw,14px)}
+.fixture-stats-link{flex:none;margin-left:8px;color:#0b4a2e;text-decoration:none;font-size:8px;font-weight:850;letter-spacing:.06em}
+.market-grid{align-items:stretch;gap:9px}
+.price-wrap{position:relative;min-width:0;min-height:86px;align-items:stretch;padding:7px;border-radius:10px}
+.price-btn{display:flex;flex:1;width:100%;min-width:0;align-items:flex-start;text-align:left;gap:5px;padding:9px 25px 9px 10px;min-height:70px}
+.price-btn span{max-width:100%;overflow-wrap:anywhere;line-height:1.2;font-size:10px}.price-btn b{align-self:flex-start;line-height:1}
+.price-wrap>.info-btn{position:absolute;z-index:2;right:12px;top:12px}
+@media(max-width:680px){.bbrand-logo{width:39px;height:39px}.bbrand{font-size:19px}.bbrand small{font-size:7px}.b-teams{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);gap:5px;padding:14px 0}.b-teams>div{gap:5px}.b-teams>div b{font-size:clamp(11px,3.5vw,16px)}.b-crest{width:29px;height:29px;font-size:9px}.b-vs{padding:7px 5px;font-size:20px}.fixture-stats-link{font-size:7px;margin-left:5px}.market-grid{gap:7px}.price-wrap{min-height:78px;padding:5px}.price-btn{min-height:66px;padding:8px 20px 8px 8px;border-radius:8px}.price-btn span{font-size:9px}.price-btn b{font-size:23px}.price-wrap>.info-btn{right:9px;top:9px}.market-grid>:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 4px);justify-self:center}}
